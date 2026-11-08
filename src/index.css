@@ -2,14 +2,107 @@
 @tailwind components;
 @tailwind utilities;
 
+:root,
+:root[data-theme="daylight"] {
+  color-scheme: light;
+
+  --color-sage: 221 231 216;
+  --color-sage-dark: 168 185 160;
+  --color-sage-ink: 64 88 71;
+
+  --color-paper: 245 241 231;
+  --color-paper-card: 255 252 246;
+  --color-paper-border: 228 220 203;
+
+  --color-forest: 41 61 50;
+  --color-forest-light: 64 93 73;
+  --color-forest-dark: 29 44 36;
+
+  --color-clay: 212 161 138;
+  --color-clay-light: 229 192 173;
+  --color-clay-dark: 184 121 104;
+
+  --color-burgundy: 112 45 59;
+  --color-burgundy-light: 141 75 88;
+  --color-burgundy-dark: 85 33 45;
+
+  --color-ink: 48 47 40;
+  --color-ink-muted: 119 119 106;
+  --color-ink-brown: 102 92 79;
+
+  --color-accent: 184 121 104;
+  --color-rose: 232 212 203;
+  --color-rose-dark: 201 159 145;
+}
+
+:root[data-theme="midnight"] {
+  color-scheme: dark;
+
+  --color-sage: 54 75 62;
+  --color-sage-dark: 104 128 105;
+  --color-sage-ink: 198 211 185;
+
+  --color-paper: 29 44 36;
+  --color-paper-card: 38 55 45;
+  --color-paper-border: 66 81 66;
+
+  --color-forest: 20 33 26;
+  --color-forest-light: 43 65 49;
+  --color-forest-dark: 14 25 19;
+
+  --color-clay: 190 139 115;
+  --color-clay-light: 213 169 143;
+  --color-clay-dark: 158 104 85;
+
+  --color-burgundy: 157 91 104;
+  --color-burgundy-light: 184 119 130;
+  --color-burgundy-dark: 112 55 68;
+
+  --color-ink: 239 231 211;
+  --color-ink-muted: 178 177 158;
+  --color-ink-brown: 205 190 164;
+
+  --color-accent: 205 165 104;
+  --color-rose: 91 65 66;
+  --color-rose-dark: 133 89 86;
+}
+
+:root[data-theme="rose"] {
+  color-scheme: light;
+
+  --color-sage: 226 216 208;
+  --color-sage-dark: 191 164 157;
+  --color-sage-ink: 102 75 75;
+
+  --color-paper: 246 237 231;
+  --color-paper-card: 255 249 245;
+  --color-paper-border: 231 211 202;
+
+  --color-forest: 76 54 55;
+  --color-forest-light: 105 75 77;
+  --color-forest-dark: 54 39 41;
+
+  --color-clay: 207 157 146;
+  --color-clay-light: 229 189 178;
+  --color-clay-dark: 170 111 103;
+
+  --color-burgundy: 112 45 59;
+  --color-burgundy-light: 145 76 88;
+  --color-burgundy-dark: 85 33 45;
+
+  --color-ink: 62 47 47;
+  --color-ink-muted: 132 108 103;
+  --color-ink-brown: 111 81 75;
+
+  --color-accent: 171 108 105;
+  --color-rose: 238 216 210;
+  --color-rose-dark: 205 158 150;
+}
+
 :root {
   font-family: "DM Sans", sans-serif;
-  color: #39372E;
-  background: #F8F5EC;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  
 }
 
 * {
@@ -25,6 +118,11 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  color: rgb(var(--color-ink));
+  background-color: rgb(var(--color-paper));
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
 }
 
 button,
@@ -32,4 +130,9 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+::selection {
+  background: rgb(var(--color-sage-dark) / 0.45);
+  color: rgb(var(--color-ink));
 }

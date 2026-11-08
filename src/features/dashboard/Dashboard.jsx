@@ -60,7 +60,7 @@ function Dashboard() {
                 </p>
               </div>
 
-              <h2 className="relative mt-6 max-w-2xl font-display text-4xl font-medium leading-tight tracking-tight text-paper md:text-5xl md:leading-[1.12]">
+              <h2 className="relative mt-6 max-w-2xl font-display text-4xl font-medium leading-tight tracking-tight text-white md:text-5xl md:leading-[1.12]">
                 What is something you wish you could say without having to explain it?
               </h2>
 
@@ -86,7 +86,7 @@ function Dashboard() {
                                 ? 'border-sage-dark/40 bg-sage/70 hover:bg-sage'
                                 : index === 1
                                     ? 'border-paper-border bg-paper-card hover:border-sage-dark/50'
-                                    : 'border-[#E8D4CB] bg-[#F3E5D9]/70 hover:bg-[#F3E5D9]'
+                                    : 'border-rose-dark/40 bg-rose/40 hover:bg-rose/60'
                                 }`}
                         >
                             <div className="mb-5 flex items-center justify-between">
@@ -142,7 +142,7 @@ function Dashboard() {
                     {recentWritings.map((writing, index) => (
                         <article 
                             key={writing.id}
-                            className="group relative overflow-hidden rounded-2xl border border-[#D9CDBB] bg-[#EDE5D8] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-forest/40 hover:bg-[#E8DECE] hover:shadow-xl hover:shadow-forest/10">
+                            className="group relative overflow-hidden rounded-2xl border border-paper-border bg-paper-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-sage-dark/50 hover:bg-sage/20 hover:shadow-xl hover:shadow-forest/10">
                                 <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full border border-forest/10 transition-transform duration-700 group-hover:scale-125" />
                                 <div className="relative">
                                     <div className="mb-8 flex items-center justify-between">
@@ -166,7 +166,7 @@ function Dashboard() {
                                         {writing.content || 'A thought waiting to be completed...'}
                                     </p>
 
-                                    <div className="mt-7 flex items-center justify-between border-t border-[#E5DDD1] pt-4">
+                                    <div className="mt-7 flex items-center justify-between border-t border-paper-border pt-4">
                                         <span className="font-sans text-xs text-ink-muted">
                                             {new
                                                 Date(writing.updatedAt).toLocaleDateString("en-IN", {
@@ -203,7 +203,7 @@ function Dashboard() {
                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                    <Link 
                       to="/writings"
-                      className="group flex items-center justify-between rounded-2xl border border-[#D9CDBB] bg-[#EDE5D8] p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-[#E8DECE] hover:shadow-lg">
+                      className="group flex items-center justify-between rounded-2xl border border-paper-border bg-paper-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sage-dark/50 hover:bg-sage/20 hover:shadow-lg">
                       <div className="flex items-center gap-4">
                          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-forest text-paper">
                             <Feather size={21} />
@@ -227,7 +227,7 @@ function Dashboard() {
 
                     <Link 
                         to="/reading-journal"
-                        className="group flex items-center justify-between rounded-2xl border border-[#D9CDBB] bg-[#EDE5D8] p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-[#E8DECE] hover:shadow-lg">
+                        className="group flex items-center justify-between rounded-2xl border border-paper-border bg-paper-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sage-dark/50 hover:bg-sage/20 hover:shadow-lg">
                             <div className="flex items-center gap-4">
                                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-burgundy text-paper">
                                     <BookOpen size={21} />

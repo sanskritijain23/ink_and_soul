@@ -1,4 +1,5 @@
 import { BookOpen, Feather, House, Library, Quote, Sparkles } from 'lucide-react'
+import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
 const navItems = [
@@ -10,6 +11,12 @@ const navItems = [
 ]
 
 function Sidebar () {
+    const [theme, setTheme] = useState('daylight')
+    const applyTheme = (selectedTheme) => {
+        setTheme(selectedTheme)
+        document.documentElement.dataset.theme = selectedTheme
+    }
+
     return (
         <aside className="flex min-h-screen w-20 shrink-0 flex-col border-r border-paper-border bg-paper-card px-2 py-6 md:w-64 md:px-5 md:py-8">
             <div className='mb-10 px-1 md:mb-12 md:px-3'>
@@ -64,6 +71,58 @@ function Sidebar () {
                     })}
                 </div>
             </nav>
+             
+            <div className='m-8 hidden md:block'>
+                <p className='mb-3 px-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted'>
+                    Atmosphere
+                </p>
+                <div className='rounded-2xl border border-paper-border bg-paper/60 p-2'>
+                    <div className='grid grid-cols-3 gap-1'>
+                        <button 
+                            type='button'
+                            onClick={() => applyTheme('daylight')}
+                            className={`group flex flex-col items-center gap-1.5 rounded-xl px-2 py-2.5 transition-all duration-300 ${
+                                theme === 'daylight'
+                                    ? 'bg-sage text-sage-ink shadow-sm'
+                                    : 'text-ink-muted hover:bg-paper hover:text-ink'
+                            }`}>
+                                <span className='text-base'>☀</span>
+                                <span className='font-sans text-[10px] tracking-wide'>
+                                    Daylight
+                                </span>
+                            </button>
+                            <button 
+                                type='button'
+                                onClick={() => applyTheme('midnight')}
+                                className={`group flex flex-col items-center gap-1.5 rounded-xl px-2 py-2.5 transition-all duration-300
+                                     ${
+                                        theme === 'midnight'
+                                           ? 'bg-forest text-paper-card shadow-sm'
+                                           : 'text-ink-muted hover:bg-paper hover:text-ink'
+                                     }    
+                                `}>
+                                    <span className='text-base'>☾</span>
+                                    <span className='font-sans text-[10px] tracking-wide'>
+                                        Midnight
+                                    </span>
+                                </button>
+                                <button 
+                                    type='button'
+                                    onClick={() => applyTheme('rose')}
+                                    className={`group flex flex-col items-center gap-1.5 rounded-xl px-2 py-2.5 transition-all duration-300 ${
+                                        theme === 'rose'
+                                           ? 'bg-rose text-ink shadow-sm'
+                                           : 'text-ink-muted hover:bg-paper hover:text-ink'
+                                    }`}>
+                                        <span className='text-base'>◌</span>
+                                        <span className='font-sans text-[10px] tracking-wide'>
+                                            Rose
+                                        </span>
+                                    </button>
+
+                    </div>
+                </div>
+            </div>
 
             <div className='mt-10 hidden border-t border-paper-border px-3 pt-6 md:block'>
                 <p className='font-display text-xl italic leading-relaxed text-ink-brown'>

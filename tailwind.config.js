@@ -8,41 +8,48 @@ export default {
     extend: {
       colors: {
         sage: {
-          DEFAULT: '#DDE7D8',
-          dark: "#A8B9A0",
-          ink: "#405847",
+          DEFAULT: "rgb(var(--color-sage) / <alpha-value>)",
+          dark: "rgb(var(--color-sage-dark) / <alpha-value>)",
+          ink: "rgb(var(--color-sage-ink) / <alpha-value>)",
         },
+
         paper: {
-          DEFAULT: "#F5F1E7",
-          card: "#FFFCF6",
-          border: "#E4DCCB",
+          DEFAULT: "rgb(var(--color-paper) / <alpha-value>)",
+          card: "rgb(var(--color-paper-card) / <alpha-value>)",
+          border: "rgb(var(--color-paper-border) / <alpha-value>)",
         },
+
         forest: {
-          DEFAULT: "#293D32",
-          light: "#405D49",
-          dark: "#1D2C24",
+          DEFAULT: "rgb(var(--color-forest) / <alpha-value>)",
+          light: "rgb(var(--color-forest-light) / <alpha-value>)",
+          dark: "rgb(var(--color-forest-dark) / <alpha-value>)",
         },
+
         clay: {
-          DEFAULT: "#D4A18A",
-          light: "#E5C0AD",
-          dark: "#B87968",
+          DEFAULT: "rgb(var(--color-clay) / <alpha-value>)",
+          light: "rgb(var(--color-clay-light) / <alpha-value>)",
+          dark: "rgb(var(--color-clay-dark) / <alpha-value>)",
         },
+
         burgundy: {
-          DEFAULT: "#702D3B",
-          light: "#8D4B58",
-          dark: "#55212D",
+          DEFAULT: "rgb(var(--color-burgundy) / <alpha-value>)",
+          light: "rgb(var(--color-burgundy-light) / <alpha-value>)",
+          dark: "rgb(var(--color-burgundy-dark) / <alpha-value>)",
         },
+
         ink: {
-          DEFAULT: "#302F28",
-          muted: "#77776A",
-          brown: "#665C4F",
+          DEFAULT: "rgb(var(--color-ink) / <alpha-value>)",
+          muted: "rgb(var(--color-ink-muted) / <alpha-value>)",
+          brown: "rgb(var(--color-ink-brown) / <alpha-value>)",
         },
+
         accent: {
-          DEFAULT: "#B87968",
+          DEFAULT: "rgb(var(--color-accent) / <alpha-value>)",
         },
+
         rose: {
-          DEFAULT: "#E8D4CB",
-          dark: "#C99F91",
+          DEFAULT: "rgb(var(--color-rose) / <alpha-value>)",
+          dark: "rgb(var(--color-rose-dark) / <alpha-value>)",
         },
       },
       fontFamily: {

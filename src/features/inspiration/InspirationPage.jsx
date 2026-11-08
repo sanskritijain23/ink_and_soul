@@ -468,10 +468,8 @@ function InspirationPage() {
                         <p className="mb-5 font-sans text-[10px] font-semibold uppercase tracking-[0.25em] text-[#E5B968]">
                             A place to begin again
                         </p>
-                        <h2 className="font-display text-4xl font-normal leading-[1.12] tracking-tight text-paper md:text-6xl">
-                            Somewhere between
-                            <br className="hidden md:block" />
-                            a thought and a sentence.
+                        <h2 className="font-display text-4xl font-normal leading-[1.12] tracking-tight text-white md:text-6xl">
+                            Somewhere between a thought and a sentence.
                         </h2>
                         <p className="mt-5 max-w-lg font-reading text-sm leading-7 text-white/75 md:text-base">
                             For the days when you have something to say,
@@ -578,21 +576,21 @@ function InspirationPage() {
                                 </div>
                             </div>
                         </div>
-                        <aside className="flex flex-col justify-between rounded-3xl bg-[#E9E8D9] p-6 md:p-8">
+                        <aside className="flex flex-col justify-between rounded-3xl border border-paper-border bg-forest p-6 md:p-8">
                             <div>
-                                <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-forest">
+                                <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
                                     A gentle reminder
                                 </span>
                                 <div className="my-6 h-px w-12 bg-forest/40"/>
-                                <p className="font-display text-3xl italic leading-snug text-forest md:text-4xl">
-                                    You do not need to know where a senternce is going to begin writing it.
+                                <p className="font-display text-3xl italic leading-snug text-[#E5B968] md:text-4xl">
+                                    You do not need to know where a sentence is going to begin writing it.
                                 </p>
                             </div>
                             <div className="mt-8 flex items-center justify-between border-t border-forest/15 pt-5">
-                                <span className="font-sans text-[10px] uppercase tracking-[0.16] text-forest/70">
+                                <span className="font-sans text-[10px] uppercase tracking-[0.16] text-white">
                                     Permissing to begin
                                 </span>
-                                <Feather size={24} className="text-forest" strokeWidth={1.3} />
+                                <Feather size={24} className="text-white" strokeWidth={1.3} />
 
                             </div>
                         </aside> 
@@ -651,9 +649,9 @@ function InspirationPage() {
                                    key={prompt.id}
                                    className={`group flex flex-col rounded-2xl border p-5 transition duration-300 hover:-translate-y-1 hover:shadow-md ${
                                     index %3 === 1
-                                    ? 'border-[#DDDCC9] bg-[#F0EFE3]'
+                                    ? 'border-sage-dark/40 bg-sage/20'
                                     : index%3 === 2
-                                     ? 'border-[#E5D5D0] bg-[#F4EAE5]'
+                                     ? 'border-rose-dark/40 bg-rose/20'
                                      : 'border-paper-border bg-paper-card'}`} >
                                         <div className="mb-4 flex items-start justify-between gap-3">
                                             <div>
@@ -966,9 +964,9 @@ function InspirationPage() {
                                         key={fragment.id}
                                         className={`relative rounded-2xl border p-5 ${
                                             index % 3 === 1
-                                                ? 'border-[#DDDCC9] bg-[#F0EFE3]'
+                                                ? 'border-sage-dark/40 bg-sage/20'
                                                 : index % 3 === 2
-                                                    ? 'border-[#E5D5D0] bg-[#F4EAE5]'
+                                                    ? 'border-rose-dark/40 bg-rose/20'
                                                     : 'border-paper-border bg-paper-card'
                                         }`}
                                     >

@@ -1,4 +1,4 @@
-import { BookOpen, Feather, House, Library, Quote, Sparkles } from 'lucide-react'
+import { BookOpen, Feather, House, Library, Quote, Sparkles, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
@@ -11,6 +11,7 @@ const navItems = [
 ]
 
 function Sidebar () {
+    const [isCollapsed, setIsCollapsed] = useState(false)
     const [theme, setTheme] = useState('daylight')
     const applyTheme = (selectedTheme) => {
         setTheme(selectedTheme)
@@ -18,20 +19,32 @@ function Sidebar () {
     }
 
     return (
-        <aside className="flex min-h-screen w-20 shrink-0 flex-col border-r border-paper-border bg-paper-card px-2 py-6 md:w-64 md:px-5 md:py-8">
+        <aside className="flex min-h-screen w-20 shrink-0 flex-col border-r border-white/10 bg-forest text-paper px-2 py-6 md:w-64 md:px-5 md:py-8">
             <div className='mb-10 px-1 md:mb-12 md:px-3'>
-                <div className='mb-3 hidden items-center gap-2 text-sage-ink md:flex'>
+                <div className='mb-3 hidden items-center gap-2 text-clay md:flex'>
                     <BookOpen size={19} strokeWidth={1.5} />
                     <span className='font-sans text-[10px] uppercase tracking-[0.22em]'>
                         A space of one's own
                     </span>
+
+                    <button
+                        type="button"
+                        onClick={() => setIsCollapsed(!isCollapsed)}
+                        className="hidden rounded-lg p-2 text-paper/60 transition hover:bg-white/10 hover:text-paper md:flex"
+                    >
+                        {isCollapsed
+                            ? <PanelLeftOpen size={18} />
+                            : <PanelLeftClose size={18} />
+                        }
+                    </button>
                 </div>
-                <h2 className='hidden font-display text-4xl font-medium tracking-tight text-ink transition-colors duration-300 hover:text-sage-ink md:block'>
+                <h2 className='hidden font-display text-4xl font-medium tracking-tight text-paper-card transition-colors duration-300 hover:text-sage-ink md:block'>
                     Ink & Soul<span className='text-accent'>.</span>
                 </h2>
-                <p className='mt-2 hidden font-reading text-sm italic text-ink-muted md:block'>
+                <p className='mt-2 hidden font-reading text-sm italic text-paper/60 md:block'>
                     Write freely. Read slowly.
                 </p>
+
             </div>
             <nav className='flex-1'>
                 <p className='mb-4 hidden px-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted md:block'>
@@ -48,8 +61,8 @@ function Sidebar () {
                                  end={item.path === '/'}
                                  className={({ isActive }) => `group flex w-full items-center justify-center gap-3 rounded-xl border px-2 py-3 text-left font-sans text-sm transition-all duration-300 md:justify-start md:px-3 ${
                                     isActive && item.path !== '#'
-                                    ? 'border-sage-dark/40 bg-sage font-medium text-sage-ink shadow-sm'
-                                    : 'border-transparent text-ink-brown hover:bg-paper hover:pl-4 hover:text-sage-ink'
+                                    ? 'border-white/10 bg-white/10 font-medium text-paper-card shadow-sm'
+                                    : 'border-transparent text-paper/65 hover:bg-white/10 hover:text-paper'
                                     }`}
                                  >
                                         {({ isActive }) => (
@@ -58,9 +71,11 @@ function Sidebar () {
                                                    size={18}
                                                    strokeWidth={1.6}
                                                    className={`shrink-0 transition-transform duration-300 ${
-                                                    isActive ? 'text-sage-ink' : 'group-hover:scale-110'}`} />
-                                                    <span className='hidden md:inline'>{item.label}</span>
-                                                    {isActive && (
+                                                    isActive ? 'text-clay' : 'group-hover:scale-110'}`} />
+                                                    {!isCollapsed && (
+                                                        <span className='hidden md:inline'>{item.label}</span>
+                                                    )}
+                                                    {isActive && !isCollapsed && (
                                                         <span className='ml-auto h-1.5 w-1.5 rounded-full bg-sage-ink' />
                                                         
                                                     )}
@@ -72,7 +87,8 @@ function Sidebar () {
                 </div>
             </nav>
              
-            <div className='m-8 hidden md:block'>
+            {!isCollapsed && (
+                <div className='m-8 hidden md:block'>
                 <p className='mb-3 px-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted'>
                     Atmosphere
                 </p>
@@ -124,14 +140,19 @@ function Sidebar () {
                 </div>
             </div>
 
-            <div className='mt-10 hidden border-t border-paper-border px-3 pt-6 md:block'>
-                <p className='font-display text-xl italic leading-relaxed text-ink-brown'>
-                    "Some things are best understood when written down."
-                </p>
-                <p className='mt-3 font-sans text-[10px] uppercase tracking-[0.18em] text-ink-muted'>
-                    A gentle reminder
-                </p>
-            </div>
+            )}
+
+
+            {!isCollapsed && (
+                <div className='mt-10 hidden border-t border-paper-border px-3 pt-6 md:block'>
+                    <p className='font-display text-xl italic leading-relaxed text-white'>
+                        "Some things are best understood when written down."
+                    </p>
+                    <p className='mt-3 font-sans text-[10px] uppercase tracking-[0.18em] text-clay'>
+                        A gentle reminder
+                    </p>
+                </div>
+            )}
         </aside>
     )
 }

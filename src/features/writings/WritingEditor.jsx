@@ -7,6 +7,13 @@ import {
     updateRecord,
     deleteRecord,
 } from '../../services/db'
+import RichTextEditor from "./components/RichTextEditor";
+
+function getPlaintext(content = '') {
+    const document = new
+       DOMParser().parseFromString(content, 'text/html')
+       return document.body.textContent || ''
+}
 
 function WritingEditor() {
     const location = useLocation()
@@ -74,7 +81,7 @@ function WritingEditor() {
     }
 
     async function handleSave() {
-        if (!title.trim() && !content.trim()) {
+        if (!title.trim() && !getPlaintext(content).trim()) {
             setMessage('Write something before saving.')
             return
         }
@@ -152,7 +159,7 @@ function WritingEditor() {
 
     const filterWritings = writings.filter((writing) => {
         const matchesSearch = writing.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        writing.content.toLowerCase().includes(searchTerm.toLowerCase())
+        getPlaintext(writing.content).toLowerCase().includes(searchTerm.toLowerCase())
 
         const matchesType = typeFilter === 'All' || writing.type === typeFilter
         return matchesSearch && matchesType
@@ -208,16 +215,15 @@ function WritingEditor() {
                                onChange={(event) => setTitle(event.target.value)}
                                placeholder="Give this piece a title..."
                                className="mb-6 w-full border-b border-paper-border bg-transparent pb-4 font-display text-3xl text-ink outline-none placeholder:text-ink-muted/60 focus:border-sage-dark md:text-4xl" />
-                               <textarea 
-                                  value={content}
-                                  onChange={(event) => setContent(event.target.value)}
-                                  placeholder="Begin wherever you are..."
-                                  rows={14}
-                                  className="w-full resize-y bg-transparent font-reading text-base leading-8 text-ink outline-none placeholder:text-ink-muted/60" />
+                               <RichTextEditor
+                                   value={content}
+                                   onChange={setContent} />
                                   <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-paper-border pt-5">
                                     <p className="text-sm text-ink-muted">
-                                        {content.trim() ?
-                                         content.trim().split(/\s+/).length : 0} words
+                                        {getPlaintext(content).trim()
+                                            ? getPlaintext(content).trim().split(/\s+/).length
+                                            : 0
+                                        } words
 
                                     </p>
                                     <button 
@@ -328,9 +334,10 @@ function WritingEditor() {
                                             )}
 
                                             <span className="mt-2 block text-sm leading-6 text-ink-muted">
-                                                {writing.content.length > 85
-                                                ? `${writing.content.slice(0, 85)}...`
-                                                : writing.content}
+                                                {getPlaintext(writing.content).length > 85
+                                                    ? `${getPlaintext(writing.content).slice(0,85)}...`
+                                                    : getPlaintext(writing.content)
+                                                }
                                             </span>
                                         </button>
 

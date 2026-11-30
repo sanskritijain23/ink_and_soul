@@ -81,13 +81,18 @@ function WritingEditor() {
 
         const now = new Date().toISOString()
 
+        const existingWriting = writings.find(
+            (writing) => writing.id === activeId
+        )
+
         const record = {
+            ...(existingWriting || {}),
             id: activeId ?? crypto.randomUUID(),
             title: title.trim() || 'Untitled',
             type: writingType.trim(),
             content,
+            createdAt: existingWriting?.createdAt || now,
             updatedAt: now,
-            ...(!activeId && { createdAt: now }),
         }
 
         try {

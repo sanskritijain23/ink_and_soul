@@ -258,16 +258,16 @@ function Dashboard() {
                             <p className="mb-3 font-sans text-[10px] uppercase tracking-[0.25em] text-clay-light">
                                 A LITTLE SPACE FOR INSPIRATION
                             </p>
-                            <h2 className="font-display text-3xl text-paper-card md:text-4xl">
+                            <h2 className="font-display text-3xl text-white md:text-4xl">
                                 When the page feels blank...
                             </h2>
-                            <p className="mt-3 font-reading text-sm italic leading-7 text-paper/75">
+                            <p className="mt-3 font-reading text-sm italic leading-7 text-clay">
                                 Perhaps the next sentence is hiding somewhere.
                             </p>
                         </div>
                         <Link
                             to="/inspiration"
-                            className="inline-flex shrink-0 items-center gap-3 rounded-full bg-paper-card px-6 py-3 font-sans text-xs font-medium text-forest transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                            className="inline-flex shrink-0 items-center gap-3 rounded-full bg-white px-6 py-3 font-sans text-xs font-medium text-forest transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
                                 Enter The Muse Room
                                 <span className="text-base">→</span>
                             </Link>

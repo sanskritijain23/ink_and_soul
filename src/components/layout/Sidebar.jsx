@@ -1,5 +1,5 @@
 import { BookOpen, Feather, House, Library, Quote, Sparkles, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
 const navItems = [
@@ -11,43 +11,81 @@ const navItems = [
 ]
 
 function Sidebar () {
-    const [isCollapsed, setIsCollapsed] = useState(false)
+    const [isCollapsed, setIsCollapsed] = useState(() => {
+        return localStorage.getItem('ink-soul-sidebar-collapsed') === 'true'
+    })
+
     const [theme, setTheme] = useState('daylight')
+    const sidebarExpanded = !isCollapsed 
+
+    useEffect(() => {
+        localStorage.setItem(
+            'ink-soul-sidebar-collapsed',
+            String(isCollapsed)
+        )
+    },[isCollapsed])
     const applyTheme = (selectedTheme) => {
         setTheme(selectedTheme)
         document.documentElement.dataset.theme = selectedTheme
     }
 
     return (
-        <aside className="flex min-h-screen w-20 shrink-0 flex-col border-r border-white/10 bg-forest text-paper px-2 py-6 md:w-64 md:px-5 md:py-8">
+        <aside
+            className={`flex min-h-screen shrink-0 flex-col border-r border-white/10 bg-forest text-paper transition-all duration-300 ${
+            sidebarExpanded ? 'md:w-64' : 'md:w-[88px]' 
+        } px-2 py-6 md:px-5 md:py-8`}
+        >
             <div className='mb-10 px-1 md:mb-12 md:px-3'>
-                <div className='mb-3 hidden items-center gap-2 text-clay md:flex'>
+                <div className={`mb-3 items-center gap-2 text-clay ${
+                    sidebarExpanded ? 'flex' : 'hidden'
+                }`}>
                     <BookOpen size={19} strokeWidth={1.5} />
                     <span className='font-sans text-[10px] uppercase tracking-[0.22em]'>
                         A space of one's own
                     </span>
-
-                    <button
-                        type="button"
-                        onClick={() => setIsCollapsed(!isCollapsed)}
-                        className="hidden rounded-lg p-2 text-paper/60 transition hover:bg-white/10 hover:text-paper md:flex"
-                    >
-                        {isCollapsed
-                            ? <PanelLeftOpen size={18} />
-                            : <PanelLeftClose size={18} />
-                        }
-                    </button>
                 </div>
-                <h2 className='hidden font-display text-4xl font-medium tracking-tight text-paper-card transition-colors duration-300 hover:text-sage-ink md:block'>
-                    Ink & Soul<span className='text-accent'>.</span>
-                </h2>
-                <p className='mt-2 hidden font-reading text-sm italic text-paper/60 md:block'>
+               
+                {!sidebarExpanded && (
+                    <div className='flex flex-col items-center gap-3'>
+                        <BookOpen size={22} strokeWidth={1.5}
+                        className='text-clay'/>
+                        <button 
+                            type='button'
+                            onClick={() => setIsCollapsed(false)}
+                            className='flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-paper/60 transition hover:bg-white/10 hover:text-paper'
+                            aria-label='Expand sidebar'>
+                                <PanelLeftOpen size={18} strokeWidth={1.7}/>
+                            </button>
+                    </div>
+                )}
+                {sidebarExpanded && (
+                    <div className='flex items-center justify-between gap-3'>
+                        <h2 className='font-display text-4xl font-medium tracking-tight text-paper-card transition-colors duration-300 hover:text-clay'>
+                            Ink & Soul <span className='text-accent'>.</span>
+                        </h2>
+                        <button 
+                           type="button"
+                           onClick={() => setIsCollapsed(true)}
+                           className='flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-paper/60 transition hover:bg-white/10 hover:text-paper'
+                           aria-label='Collapse sidebar'
+                        >
+                            <PanelLeftClose size={18} strokeWidth={1.7}/>
+                        </button>
+                    </div>
+                )
+
+                }
+                <p className={`mt-2 font-reading text-sm italic text-paper/60 ${
+                    sidebarExpanded ? 'block' : 'hidden'
+                }`}>
                     Write freely. Read slowly.
                 </p>
 
             </div>
             <nav className='flex-1'>
-                <p className='mb-4 hidden px-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted md:block'>
+                <p className={`mb-4 px-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-paper/50 ${
+                    sidebarExpanded ? 'block' : 'hidden'
+                }`}>
                     Your space
                 </p>
 
@@ -59,7 +97,13 @@ function Sidebar () {
                                  key={item.label}
                                  to={item.path}
                                  end={item.path === '/'}
-                                 className={({ isActive }) => `group flex w-full items-center justify-center gap-3 rounded-xl border px-2 py-3 text-left font-sans text-sm transition-all duration-300 md:justify-start md:px-3 ${
+                                 className={({ isActive }) => `group flex w-full items-center gap-3 rounded-xl border px-2 py-3 text-left font-sans text-sm transition-all duration-300 
+                                 ${
+                                    sidebarExpanded
+                                      ? 'md:justify-start md:px-3'
+                                      : 'md:justify-center md:px-2'
+                                 }
+                                 ${
                                     isActive && item.path !== '#'
                                     ? 'border-white/10 bg-white/10 font-medium text-paper-card shadow-sm'
                                     : 'border-transparent text-paper/65 hover:bg-white/10 hover:text-paper'
@@ -67,16 +111,19 @@ function Sidebar () {
                                  >
                                         {({ isActive }) => (
                                             <>
-                                               <Icon 
-                                                   size={18}
-                                                   strokeWidth={1.6}
-                                                   className={`shrink-0 transition-transform duration-300 ${
-                                                    isActive ? 'text-clay' : 'group-hover:scale-110'}`} />
-                                                    {!isCollapsed && (
+                                            <div className='flex h-5 w-5 shrink-0 items-center justify-center'>
+                                                <Icon
+                                                    size={18}
+                                                    strokeWidth={1.6}
+                                                    className={`transition-transform duration-300 ${
+                                                        isActive ? 'text-clay' : 'group-hover:scale-110'    
+                                                    }`} />  
+                                            </div>    
+                                                    {sidebarExpanded && (
                                                         <span className='hidden md:inline'>{item.label}</span>
                                                     )}
-                                                    {isActive && !isCollapsed && (
-                                                        <span className='ml-auto h-1.5 w-1.5 rounded-full bg-sage-ink' />
+                                                    {isActive && sidebarExpanded && (
+                                                        <span className='ml-auto h-1.5 w-1.5 rounded-full bg-clay' />
                                                         
                                                     )}
                                             </>
@@ -87,12 +134,12 @@ function Sidebar () {
                 </div>
             </nav>
              
-            {!isCollapsed && (
+            {sidebarExpanded && (
                 <div className='m-8 hidden md:block'>
                 <p className='mb-3 px-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted'>
                     Atmosphere
                 </p>
-                <div className='rounded-2xl border border-paper-border bg-paper/60 p-2'>
+                <div className='rounded-2xl border border-white/10 bg-white/5 p-2'>
                     <div className='grid grid-cols-3 gap-1'>
                         <button 
                             type='button'
@@ -143,7 +190,7 @@ function Sidebar () {
             )}
 
 
-            {!isCollapsed && (
+            {sidebarExpanded && (
                 <div className='mt-10 hidden border-t border-paper-border px-3 pt-6 md:block'>
                     <p className='font-display text-xl italic leading-relaxed text-white'>
                         "Some things are best understood when written down."

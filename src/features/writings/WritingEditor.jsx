@@ -8,6 +8,8 @@ import {
     deleteRecord,
 } from '../../services/db'
 import RichTextEditor from "./components/RichTextEditor";
+import { writingThemes, defaultWritingTheme } from "./writingThemes";
+
 
 function getPlaintext(content = '') {
     const document = new
@@ -23,6 +25,7 @@ function WritingEditor() {
     const [title, setTitle] = useState('')
     const [writingType, setWritingType] = useState('')
     const [content, setContent] = useState('')
+    const [theme, setTheme] = useState(defaultWritingTheme)
     const [searchTerm, setSearchTerm] = useState('')
     const [typeFilter, setTypeFilter] = useState('All')
     const [loading, setLoading] = useState(true)
@@ -69,6 +72,7 @@ function WritingEditor() {
         setTitle('')
         setContent('')
         setWritingType('')
+        setTheme(defaultWritingTheme)
         setMessage('')
     }
 
@@ -77,6 +81,7 @@ function WritingEditor() {
         setTitle(writing.title)
         setContent(writing.content)
         setWritingType(writing.type ?? '')
+        setTheme(writing.theme ?? defaultWritingTheme)
         setMessage('')
     }
 
@@ -98,6 +103,7 @@ function WritingEditor() {
             title: title.trim() || 'Untitled',
             type: writingType.trim(),
             content,
+            theme,
             createdAt: existingWriting?.createdAt || now,
             updatedAt: now,
         }
@@ -215,9 +221,80 @@ function WritingEditor() {
                                onChange={(event) => setTitle(event.target.value)}
                                placeholder="Give this piece a title..."
                                className="mb-6 w-full border-b border-paper-border bg-transparent pb-4 font-display text-3xl text-ink outline-none placeholder:text-ink-muted/60 focus:border-sage-dark md:text-4xl" />
+                               <div className="mb-7">
+                                   <div className="mb-4">
+                                       <p className="text-xs uppercase tracking-[0.18em] text-ink-muted">
+                                            Appearence
+                                       </p>
+                                       <p className="mt-1 font-reading text-sm italic text-ink-muted">
+                                            Choose the mood for this page.
+                                       </p>
+                                   </div>
+                                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                        {writingThemes.map((writingTheme) => {
+                                            const colors = writingTheme.colors
+                                            const isSelected = theme === writingTheme.id
+                                            return (
+                                                <button 
+                                                    key={writingTheme.id}
+                                                    type="button"
+                                                    onClick={() => setTheme(writingTheme.id)}
+                                                    aria-pressed={isSelected}
+                                                    className={`overflow-hidden rounded-xl border-2 text-left transition duration-200 hover:-translate-y-1 hover:shadow-md ${
+                                                        isSelected
+                                                        ? 'border-sage-dark shadow-md'
+                                                        : 'border-paper-border hover:border-sage-dark/50'
+                                                    }`}
+                                                >
+                                                    <div
+                                                        style={{
+                                                            backgroundColor: colors.background,
+                                                            color: colors.text,
+                                                        }}
+                                                        className="min-h-[112px] p-3"
+                                                    >
+                                                        <div
+                                                            style={{ backgroundColor: colors.accent }}
+                                                            className="mb-3 h-1 w-8 rounded-full"
+                                                        />
+
+                                                        <p
+                                                            style={{ color: colors.heading }}
+                                                            className="font-display text-lg font-semibold leading-tight"
+                                                        >
+                                                            A little story...
+                                                        </p>
+
+                                                        <p className="mt-2 font-reading text-xs leading-5 opacity-80">
+                                                            Some words stay with us, long after the moment has passed.
+                                                        </p>
+                                                    </div>
+
+                                                    <div className="flex items-center justify-between gap-2 bg-paper-card px-3 py-2.5">
+                                                        <div>
+                                                            <p className="text-sm font-medium text-ink">
+                                                                {writingTheme.name}
+                                                            </p>
+                                                            <p className="mt-0.5 text-[10px] text-ink-muted">
+                                                                {writingTheme.description}
+                                                            </p>
+                                                        </div>
+
+                                                        {isSelected && (
+                                                            <span className="shrink-0 text-xs font-medium text-sage-ink">
+                                                                ✓
+                                                            </span>
+                                                            )}
+                                                    </div>
+                                                </button>
+                                            )
+                                        })}
+                                   </div>
+                               </div>
                                <RichTextEditor
                                    value={content}
-                                   onChange={setContent} />
+                                   onChange={setContent}
+                                   theme={theme} />
                                   <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-paper-border pt-5">
                                     <p className="text-sm text-ink-muted">
                                         {getPlaintext(content).trim()

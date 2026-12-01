@@ -3,6 +3,7 @@ import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Placeholder } from "@tiptap/extension-placeholder";
 import TextAlign from "@tiptap/extension-text-align";
+import { writingThemes } from "../writingThemes";
 import {
     Bold,
     Italic,
@@ -16,7 +17,9 @@ import {
     Redo2,
 } from 'lucide-react'
 
-function RichTextEditor({ value, onChange }) {
+function RichTextEditor({ value, onChange, theme }) {
+    const selectedTheme = writingThemes.find((item) => item.id === theme) || writingThemes[0]
+    const colors = selectedTheme.colors
     const [, setEditorRevision] = useState(0)
     const editor = useEditor({
         extensions: [
@@ -40,7 +43,7 @@ function RichTextEditor({ value, onChange }) {
         },
         editorProps: {
             attributes: {
-                class: 'writing-prose focus:outline-none min-h-[420px] px-8 py-8 font-reading text-base leading-8 text-ink [&_h1]:font-display [&_h1]:text-4xl [&_h1]:font-semibold [&_h1]:mb-4 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:mb-3 [&_p]:mb-3',
+                class: 'writing-prose focus:outline-none min-h-[420px] px-8 py-8 font-reading text-base leading-8 text-[var(--writing-text)] [&_h1]:font-display [&_h1]:text-4xl [&_h1]:font-semibold [&_h1]:mb-4 [&_h1]:text-[var(--writing-heading)] [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:mb-3 [&_h2]:text-[var(--writing-heading)] [&_p]:mb-3',
             },
         },
     })
@@ -116,8 +119,16 @@ function RichTextEditor({ value, onChange }) {
     ]
 
     return (
-        <div className="overflow-hidden rounded-2xl border border-paper-border bg-paper-card shadow-sm">
-            <div className="flex flex-wrap items-center gap-1 border-b border-paper-border bg-paper px-4 py-3">
+        <div style={{
+        '--writing-background': colors.background,
+        '--writing-surface': colors.surface,
+        '--writing-text': colors.text,
+        '--writing-heading': colors.heading,
+        '--writing-border': colors.border,
+        '--writing-accent': colors.accent,
+    }}
+    className="overflow-hidden rounded-2xl border border-[var(--writing-border)] bg-[var(--writing-background)] text-[var(--writing-text)] shadow-sm">
+            <div className="flex flex-wrap items-center gap-1 border-b border-[var(--writing-border)] bg-[var(--writing-surface)] px-4 py-3">
                 {tools.map(({ label, icon: Icon, action, active }) => (
                    <button
                       key={label}

@@ -17,7 +17,7 @@ import {
     Redo2,
 } from 'lucide-react'
 
-function RichTextEditor({ value, onChange, theme }) {
+function RichTextEditor({ value, onChange, theme, fontFamily, fontSize, }) {
     const selectedTheme = writingThemes.find((item) => item.id === theme) || writingThemes[0]
     const colors = selectedTheme.colors
     const [, setEditorRevision] = useState(0)

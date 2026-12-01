@@ -26,6 +26,7 @@ function WritingEditor() {
     const [writingType, setWritingType] = useState('')
     const [content, setContent] = useState('')
     const [theme, setTheme] = useState(defaultWritingTheme)
+    const [showThemeStudio, setShowThemeStudio] = useState(false)
     const [searchTerm, setSearchTerm] = useState('')
     const [typeFilter, setTypeFilter] = useState('All')
     const [loading, setLoading] = useState(true)
@@ -222,14 +223,23 @@ function WritingEditor() {
                                placeholder="Give this piece a title..."
                                className="mb-6 w-full border-b border-paper-border bg-transparent pb-4 font-display text-3xl text-ink outline-none placeholder:text-ink-muted/60 focus:border-sage-dark md:text-4xl" />
                                <div className="mb-7">
-                                   <div className="mb-4">
-                                       <p className="text-xs uppercase tracking-[0.18em] text-ink-muted">
-                                            Appearence
-                                       </p>
-                                       <p className="mt-1 font-reading text-sm italic text-ink-muted">
-                                            Choose the mood for this page.
-                                       </p>
+                                   <div className="mb-4 flex items-start justify-between gap-4">
+                                        <div>
+                                            <p className="text-xs uppercase tracking-[0.18em] text-ink-muted">
+                                                Appearence
+                                            </p>
+                                            <p className="mt-1 font-reading text-sm italic text-ink-muted">
+                                                Choose the mood for this page.
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowThemeStudio((previous) => !previous)}
+                                            className="shrink-0 rounded-lg border border-paper-border px-3 py-2 text-xs font-medium text-ink-muted transition hover:border-sage-dark hover:bg-sage/20 hover:text-sage-ink">
+                                                {showThemeStudio ? 'Close Studio' : 'Customize'}
+                                            </button>
                                    </div>
+                                   {showThemeStudio && (
                                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                                         {writingThemes.map((writingTheme) => {
                                             const colors = writingTheme.colors
@@ -290,6 +300,7 @@ function WritingEditor() {
                                             )
                                         })}
                                    </div>
+                                   )}
                                </div>
                                <RichTextEditor
                                    value={content}

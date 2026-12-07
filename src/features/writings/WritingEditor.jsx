@@ -27,6 +27,8 @@ function WritingEditor() {
     const [content, setContent] = useState('')
     const [theme, setTheme] = useState(defaultWritingTheme)
     const [showThemeStudio, setShowThemeStudio] = useState(false)
+    const [fontFamily, setFontFamily] = useState('reading')
+    const [fontSize, setFontSize] = useState('medium')
     const [searchTerm, setSearchTerm] = useState('')
     const [typeFilter, setTypeFilter] = useState('All')
     const [loading, setLoading] = useState(true)
@@ -60,7 +62,7 @@ function WritingEditor() {
         setActiveId(null)
         setTitle(inspirationPrompt.title || '')
         setContent(inspirationPrompt.content || '')
-        setWritingType(inspirationPrompt.type || 'Tnspired writing')
+        setWritingType(inspirationPrompt.type || 'Inspired writing')
         setMessage('Your inspiration is ready. Make it your own.')
         navigate(location.pathname, {
             replace: true,
@@ -176,7 +178,7 @@ function WritingEditor() {
         <div className="min-h-screen bg-paper px-6 py-10 md:px-10">
             <div className="mx-auto max-w-6xl">
                 <button 
-                   onClick={() => window.history.back()}
+                   onClick={() => navigate('/')}
                    className="mb-8 flex items-center gap-2 text-sm text-ink-muted transition hover:text-sage-ink">
                       <ArrowLeft size={17} />
                        Back
@@ -226,7 +228,7 @@ function WritingEditor() {
                                    <div className="mb-4 flex items-start justify-between gap-4">
                                         <div>
                                             <p className="text-xs uppercase tracking-[0.18em] text-ink-muted">
-                                                Appearence
+                                                Appearance
                                             </p>
                                             <p className="mt-1 font-reading text-sm italic text-ink-muted">
                                                 Choose the mood for this page.
@@ -240,7 +242,7 @@ function WritingEditor() {
                                             </button>
                                    </div>
                                    {showThemeStudio && (
-                                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                                         {writingThemes.map((writingTheme) => {
                                             const colors = writingTheme.colors
                                             const isSelected = theme === writingTheme.id
@@ -300,12 +302,16 @@ function WritingEditor() {
                                             )
                                         })}
                                    </div>
+                                    
+                                   
                                    )}
                                </div>
                                <RichTextEditor
                                    value={content}
                                    onChange={setContent}
-                                   theme={theme} />
+                                   theme={theme}
+                                   fontFamily={fontFamily}
+                                   fontSize={fontSize} />
                                   <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-paper-border pt-5">
                                     <p className="text-sm text-ink-muted">
                                         {getPlaintext(content).trim()
@@ -323,7 +329,7 @@ function WritingEditor() {
 
                                     {activeId && (
                                         <button 
-                                           onClick={handleDelete}
+                                           onClick={() => handleDelete()}
                                            className="flex items-center gap-2 rounded-xl border border-red-200 px-4 py-3 text-sm text-red-700 transition hover:bg-red-50">
                                             <Trash2 size={16} />
                                             Delete writing
@@ -362,7 +368,7 @@ function WritingEditor() {
                                         value={searchTerm}
                                         onChange={(event) => setSearchTerm(event.target.value)}
                                         placeholder="Search your words..."
-                                        aria-label="Search-eritings"
+                                        aria-label="Search writings"
                                         className="w-full rounded-xl border border-paper-border bg-paper px-4 py-3 text-sm text-ink outline-none transition focus:border-sage-dark"/>
 
                                 </div>

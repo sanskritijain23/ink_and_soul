@@ -136,3 +136,13 @@ select {
   background: rgb(var(--color-sage-dark) / 0.45);
   color: rgb(var(--color-ink));
 }
+
+
+.writing-prose p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: var(--writing-muted);
+    font-style: italic;
+}

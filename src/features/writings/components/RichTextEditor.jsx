@@ -124,6 +124,7 @@ function RichTextEditor({ value, onChange, theme, fontFamily, fontSize, }) {
         '--writing-surface': colors.surface,
         '--writing-text': colors.text,
         '--writing-heading': colors.heading,
+        '--writing-muted': colors.muted,
         '--writing-border': colors.border,
         '--writing-accent': colors.accent,
     }}
@@ -140,9 +141,9 @@ function RichTextEditor({ value, onChange, theme, fontFamily, fontSize, }) {
                       onClick={action}
                       className={`flex h-9 w-9 items-center justify-center rounded-lg transition ${
                         active
-                           ? 'bg-sage/70 text-sage-ink'
-                           : 'text-ink-muted hover:bg-paper-border/60 hover:text-forest'
-                      }`}>
+                            ? 'bg-[var(--writing-border)] text-[var(--writing-heading)]'
+                            : 'text-[var(--writing-muted)] hover:bg-[var(--writing-border)] hover:text-[var(--writing-heading)]'
+                        }`}>
                         <Icon size={17} strokeWidth={1.8} />
                       </button>
 
@@ -158,7 +159,7 @@ function RichTextEditor({ value, onChange, theme, fontFamily, fontSize, }) {
                     editor.chain().focus().undo().run()
                    }
                    disabled={!editor.can().undo()}
-                   className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted transition hover:bg-paper-border/60 hover:text-forest disabled:opacitu-30">
+                   className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted transition hover:bg-paper-border/60 hover:text-forest disabled:opacity-30">
                     <Undo2 size={17} />
                    </button>
 
@@ -170,7 +171,7 @@ function RichTextEditor({ value, onChange, theme, fontFamily, fontSize, }) {
                       onClick={() => 
                         editor.chain().focus().redo().run()}
                       disabled={!editor.can().redo()}
-                      className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted transition hover:bg-paper-border/60 hover:text-forest disabled:opacity-30">
+                      className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--writing-muted)] transition hover:bg-[var(--writing-border)] hover:text-[var(--writing-heading)] disabled:opacity-30">
                         <Redo2 size={17} />
                       </button>
             </div>

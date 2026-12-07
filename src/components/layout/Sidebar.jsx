@@ -31,7 +31,7 @@ function Sidebar () {
 
     return (
         <aside
-            className={`flex min-h-screen shrink-0 flex-col border-r border-white/10 bg-forest text-paper transition-all duration-300 ${
+            className={`flex min-h-screen shrink-0 flex-col overflow-hidden border-r border-white/10 bg-forest text-paper transition-all duration-300 ${
             sidebarExpanded ? 'md:w-64' : 'md:w-[88px]' 
         } px-2 py-6 md:px-5 md:py-8`}
         >
@@ -60,7 +60,7 @@ function Sidebar () {
                 )}
                 {sidebarExpanded && (
                     <div className='flex items-center justify-between gap-3'>
-                        <h2 className='font-display text-4xl font-medium tracking-tight text-paper-card transition-colors duration-300 hover:text-clay'>
+                        <h2 className='min-w-0 whitespace-nowrap font-display text-[1.7rem] font-medium leading-none tracking-tight text-paper-card transition-colors duration-300 hover:text-clay'>
                             Ink & Soul <span className='text-accent'>.</span>
                         </h2>
                         <button 

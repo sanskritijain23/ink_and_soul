@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Feather, Save, Plus, Trash2 } from 'lucide-react'
 import {
     addRecord,
     getAllRecords,
     updateRecord,
     deleteRecord,
+    getRecord,
 } from '../../services/db'
 import RichTextEditor from "./components/RichTextEditor";
 import { writingThemes, defaultWritingTheme } from "./writingThemes";
@@ -20,6 +21,8 @@ function getPlaintext(content = '') {
 function WritingEditor() {
     const location = useLocation()
     const navigate = useNavigate()
+    const [searchParams, setSearchParams] = useSearchParams()
+    const editId = searchParams.get("edit")
     const [writings, setWritings] = useState([])
     const [activeId, setActiveId] = useState(null)
     const [title, setTitle] = useState('')
@@ -70,6 +73,26 @@ function WritingEditor() {
         })
     }, [location.state, location.pathname, navigate])
 
+    useEffect(() => {
+        if (!editId) return
+        async function loadSelectedWriting() {
+            try {
+                const writing = await getRecord("writings", editId)
+                if (!writing) {
+                    setMessage("Writing not found.")
+                    setSearchParams({}, { replace: true })
+                    return
+                }
+                openWriting(writing)
+            }
+            catch (error) {
+                console.error("Could not open writings:")
+                setMessage("Could not open this writing.")
+            }
+        }
+        loadSelectedWriting()
+    }, [editId])
+
     function startNewWriting() {
         setActiveId(null)
         setTitle('')
@@ -86,6 +109,7 @@ function WritingEditor() {
         setWritingType(writing.type ?? '')
         setTheme(writing.theme ?? defaultWritingTheme)
         setMessage('')
+        setSearchParams({ edit: writing.id })
     }
 
     async function handleSave() {
@@ -96,9 +120,11 @@ function WritingEditor() {
 
         const now = new Date().toISOString()
 
-        const existingWriting = writings.find(
-            (writing) => writing.id === activeId
-        )
+        try {
+        const existingWriting = activeId
+            ? writings.find((writing) => writing.id === activeId) ||
+              await getRecord('writings', activeId)
+            : null
 
         const record = {
             ...(existingWriting || {}),
@@ -111,7 +137,6 @@ function WritingEditor() {
             updatedAt: now,
         }
 
-        try {
             if (activeId) {
                 await updateRecord('writings', record)
 
@@ -119,6 +144,7 @@ function WritingEditor() {
             else {
                 await addRecord('writings', record)
                 setActiveId(record.id)
+                setSearchParams({ edit: record.id }, { replace: true })
             }
 
             const records = await getAllRecords('writings')
@@ -151,6 +177,7 @@ function WritingEditor() {
             ))
             if (activeId === writingId) {
                 startNewWriting()
+                setSearchParams({}, { replace: true })
             }
             setMessage('Writing deleted successfully.')
         }
@@ -173,6 +200,7 @@ function WritingEditor() {
         const matchesType = typeFilter === 'All' || writing.type === typeFilter
         return matchesSearch && matchesType
     })
+    const recentWritings = filterWritings.slice(0, 5)
 
     return (
         <div className="min-h-screen bg-paper px-6 py-10 md:px-10">
@@ -349,16 +377,22 @@ function WritingEditor() {
                                 <h2 className="font-display text-2xl text-ink">
                                     Your writings
                                 </h2>
-
-
+                                
+                                <button onClick={() => navigate("/saved-writings")}
+                                className="mt-1 text-xs font-medium text-sage-ink hover:underline">
+                                    View all writings →
+                                </button>
                                 <button 
-                                   onClick={startNewWriting}
+                                   onClick={() => {
+                                    startNewWriting()
+                                    setSearchParams({})
+                                   }}
                                    aria-label="Create new writing"
                                    title="Create new writing"
                                    className="rounded-lg bg-sage p-2 text-sage-ink transition hover:bg-sage-dark">
                                     <Plus size={18} />
 
-                                   </button>
+                                </button>
                             </div>
 
                             <div className="mb-4 space-y-3">
@@ -400,7 +434,7 @@ function WritingEditor() {
                                 </p>
                             ) : (
                                 <div className="space-y-3">
-                                    {filterWritings.map((writing) => (
+                                    {recentWritings.map((writing) => (
                                     <div
                                         key={writing.id}
                                         className={`group rounded-xl border p-4 transition ${

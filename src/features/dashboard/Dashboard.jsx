@@ -5,6 +5,11 @@ import { useEffect, useState } from "react";
 import { BookOpen, Feather, Quote, Sparkles } from "lucide-react";
 import { getAllRecords } from "../../services/db";
 
+function getPlaintext(content = "") {
+    const doc = new DOMParser().parseFromString(content, "text/html")
+    return doc.body.textContent || ""
+}
+
 
 function Dashboard() {
     const [writingsCount, setWritingsCount] = useState(0)
@@ -142,7 +147,7 @@ function Dashboard() {
                     </p>
                  </div>
                  <Link 
-                     to="/writings"
+                     to="/saved-writings"
                      className="hidden font-sans text-xs text-burgundy transition-colors hover:text-forest sm:block">
                         View all writings →
                      </Link>
@@ -178,7 +183,7 @@ function Dashboard() {
                             </h3>
                                 <div className="my-5 h-px w-12 bg-clay"/>
                                 <p className="max-w-lg line-clamp-3 font-reading text-sm leading-7 text-ink-muted">
-                                    {recentWritings[0].content || "A thought waiting to be completed..."}
+                                    {getPlaintext(recentWritings[0].content) || "A thought waiting to be completed..."}
                                 </p>
                         </div>
                             
@@ -195,7 +200,7 @@ function Dashboard() {
                                       : "Recently"}
                                 </span>
                                 <Link 
-                                    to="/writings"
+                                    to={`/writings?edit=${recentWritings[0].id}`}
                                     className="inline-flex items-center gap-2 font-sans text-xs font-medium text-burgundy transition-all hover:gap-3">
                                         Continue writing →
                                     </Link>
@@ -220,7 +225,7 @@ function Dashboard() {
                                             {writing.title || "Untitled"}
                                         </h3>
                                         <p className="mt-3 line-clamp-2 font-reading text-xs leading-6 text-ink-muted">
-                                            {writing.content || "A thought waiting to be completed..."}
+                                            {getPlaintext(writing.content) || "A thought waiting to be completed..."}
                                         </p>
                                     </div>
                                     <div className="mt-5 border-t border-paper-border pt-3 ">
@@ -240,7 +245,7 @@ function Dashboard() {
               )  
             }
             <Link
-                to="/writings"
+                to="/saved-writings"
                 className="mt-5 inline-block font-sans text-xs text-burgundy sm:hidden">
                     View all writings →
                 </Link>

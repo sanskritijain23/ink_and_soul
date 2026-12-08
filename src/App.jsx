@@ -5,6 +5,7 @@ import WritingEditor from "./features/writings/WritingEditor"
 import ReadingJournal from "./features/reading/ReadingJournal"
 import QuotesPage from "./features/quotes/QuotesPages"
 import InspirationPage from "./features/inspiration/InspirationPage"
+import WritingsPage from "./features/writings/WritingsPage"
 
 function App() {
   return (
@@ -53,6 +54,15 @@ function App() {
           element={
             <AppLayout>
               <InspirationPage/>
+            </AppLayout>
+          }
+        />
+
+        <Route
+          path="/saved-writings"
+          element={
+            <AppLayout>
+              <WritingsPage />
             </AppLayout>
           }
         />

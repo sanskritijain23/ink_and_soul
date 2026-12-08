@@ -5,25 +5,55 @@ import { NavLink } from 'react-router-dom'
 const navItems = [
     {label: 'Home', icon: House, path:'/'},
     {label: 'My Writings', icon: Feather, path: '/writings'},
+    {label: 'Saved Writings', icon: BookOpen, path: '/saved-writings'},
     {label: 'Reading Journal', icon: Library, path: '/reading-journal'},
     {label: 'Saved Quotes', icon: Quote, path: '/quotes'},
     {label: 'Inspiration', icon: Sparkles, path: '/inspiration' },
 ]
 
 function Sidebar () {
+    const [isMobile, setIsMobile] = useState(() =>
+        window.matchMedia('(max-width: 767px)').matches
+    )
+
     const [isCollapsed, setIsCollapsed] = useState(() => {
+        const mobile = window.matchMedia('(max-width: 767px)').matches
+        if (mobile) return true
         return localStorage.getItem('ink-soul-sidebar-collapsed') === 'true'
     })
 
     const [theme, setTheme] = useState('daylight')
     const sidebarExpanded = !isCollapsed 
 
+
     useEffect(() => {
-        localStorage.setItem(
+        const mediaQuery = window.matchMedia('(max-width: 767px)')
+
+        const handleScreenChange = (event) => {
+            setIsMobile(event.matches)
+
+            setIsCollapsed(
+                event.matches
+                    ? true
+                    : localStorage.getItem('ink-soul-sidebar-collapsed') === 'true'
+                )
+        }
+
+        mediaQuery.addEventListener('change', handleScreenChange)
+
+        return () => {
+            mediaQuery.removeEventListener('change', handleScreenChange)
+        }
+    }, [])
+
+    useEffect(() => {
+        if(!isMobile){
+            localStorage.setItem(
             'ink-soul-sidebar-collapsed',
             String(isCollapsed)
         )
-    },[isCollapsed])
+        }
+    },[isCollapsed, isMobile])
     const applyTheme = (selectedTheme) => {
         setTheme(selectedTheme)
         document.documentElement.dataset.theme = selectedTheme
@@ -32,7 +62,7 @@ function Sidebar () {
     return (
         <aside
             className={`flex min-h-screen shrink-0 flex-col overflow-hidden border-r border-white/10 bg-forest text-paper transition-all duration-300 ${
-            sidebarExpanded ? 'md:w-64' : 'md:w-[88px]' 
+            sidebarExpanded ? 'w-64' : 'w-[88px]' 
         } px-2 py-6 md:px-5 md:py-8`}
         >
             <div className='mb-10 px-1 md:mb-12 md:px-3'>
@@ -100,8 +130,8 @@ function Sidebar () {
                                  className={({ isActive }) => `group flex w-full items-center gap-3 rounded-xl border px-2 py-3 text-left font-sans text-sm transition-all duration-300 
                                  ${
                                     sidebarExpanded
-                                      ? 'md:justify-start md:px-3'
-                                      : 'md:justify-center md:px-2'
+                                      ? 'justify-start px-3'
+                                      : 'justify-center px-2'
                                  }
                                  ${
                                     isActive && item.path !== '#'
@@ -120,7 +150,7 @@ function Sidebar () {
                                                     }`} />  
                                             </div>    
                                                     {sidebarExpanded && (
-                                                        <span className='hidden md:inline'>{item.label}</span>
+                                                        <span className='whitespace-nowrap'>{item.label}</span>
                                                     )}
                                                     {isActive && sidebarExpanded && (
                                                         <span className='ml-auto h-1.5 w-1.5 rounded-full bg-clay' />
@@ -135,7 +165,7 @@ function Sidebar () {
             </nav>
              
             {sidebarExpanded && (
-                <div className='m-8 hidden md:block'>
+                <div className='m-4'>
                 <p className='mb-3 px-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted'>
                     Atmosphere
                 </p>
@@ -191,12 +221,12 @@ function Sidebar () {
 
 
             {sidebarExpanded && (
-                <div className='mt-10 hidden border-t border-paper-border px-3 pt-6 md:block'>
-                    <p className='font-display text-xl italic leading-relaxed text-white'>
-                        "Some things are best understood when written down."
+                <div className='mt-4 border-t border-paper-border px-3 pt-3'>
+                    <p className='font-reading text-sm italic leading-relaxed text-paper/80'>
+                        "Let your thoughts find their way onto the page."
                     </p>
-                    <p className='mt-3 font-sans text-[10px] uppercase tracking-[0.18em] text-clay'>
-                        A gentle reminder
+                    <p className='mt-2 font-sans text-[9px] uppercase tracking-[0.18em] text-clay'>
+                        A little reminder
                     </p>
                 </div>
             )}

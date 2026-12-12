@@ -278,9 +278,13 @@ function InspirationPage() {
         setSelectedPrompt(availablePrompts[randomIndex])
         setMessage('')
     }
-    function choosePrompt(prompt) {
+    function choosePrompt(prompt){
         setSelectedPrompt(prompt)
         setMessage('')
+        document.getElementById('daily-spark')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+        })
     }
     function isSaved(id) {
         return savedItems.some((item) => item.sourceId === id)
@@ -309,6 +313,17 @@ function InspirationPage() {
         catch (error) {
             console.error('Could not save inspiration:', error)
             setMessage('Could not save this inspiration. Please try again.')
+        }
+    }
+    async function toggleSavePrompt(prompt){
+        const savedItem = savedItems.find(
+            (item ) => item.sourceId === prompt.id
+        )
+        if (savedItem) {
+            await removeSavedItem(savedItem.id, false)
+        }
+        else{
+            await savePrompt(prompt)
         }
     }
     async function saveExperiment(experiment) {
@@ -410,11 +425,13 @@ function InspirationPage() {
 
     }
 
-    async function removeSavedItem(id) {
-        const confirmed = window.confirm(
-            'Remove this inspiration from your collection?'
-        )
-        if (!confirmed) return
+    async function removeSavedItem(id, askConfirmation = true) {
+        if(askConfirmation) {
+            const confirmed = window.confirm(
+                'Remove this inspiration from your collection?'
+            )
+            if (!confirmed) return
+        }
         try {
             await deleteRecord('inspirations', id)
             setSavedItems((previous) => previous.filter((item) => item.id !== id))
@@ -545,8 +562,7 @@ function InspirationPage() {
                                        </button>
                                        <button 
                                          type="button"
-                                         onClick={() => savePrompt(selectedPrompt)}
-                                         disabled={isSaved(selectedPrompt.id)}
+                                         onClick = {() => toggleSavePrompt(selectedPrompt)}
                                          className="inline-flex items-center gap-2 rounded-xl border border-paper-border px-4 py-3 text-sm text-ink-brown transition hover:border-burgundy hover:text-burgundy disabled:cursor-not-allowed disabled:opacity-60">
                                             {isSaved(selectedPrompt.id) ? (
                                                   <BookmarkCheck size={16} />
@@ -664,8 +680,7 @@ function InspirationPage() {
                                             </div>
                                             <button 
                                                 type="button"
-                                                onClick={() => savePrompt(prompt)}
-                                                disabled={isSaved(prompt.id)}
+                                                onClick={() => toggleSavePrompt(prompt)}
                                                 aria-label={isSaved(prompt.id) ? 'Already saved' : 'Save prompt'}
                                                 className="rounded-full p-2 text-ink-muted transition hover:bg-white/70 hover:text-burgundy disabled:text-forest">
                                                     {isSaved(prompt.id) ? (

@@ -43,6 +43,14 @@ function ReadingJournal() {
             setMessage('Please enter both a title and an author.')
             return
         }
+        const normalizedTitle = title.trim().toLowerCase()
+        const alreadyExists = books.some(
+            (book) => book.title.trim().toLowerCase() === normalizedTitle
+        )
+        if (alreadyExists) {
+            setMessage(`"${title.trim()}" is already in your library.`)
+            return 
+        }
         const parsedTotalPages = Number(totalPages)
         if (
             totalPages.trim() === '' ||
@@ -522,7 +530,7 @@ function ReadingJournal() {
                                                                             </h3>
                                                                        </div>
                                                                        <p className="mt-2 text-sm text-ink-muted">
-                                                                            Written ny {book.author}
+                                                                            Written by {book.author}
                                                                        </p>
                                                                 </div>
                                                                 <button 
